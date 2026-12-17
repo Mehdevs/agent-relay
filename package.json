@@ -1,0 +1,42 @@
+{
+  "name": "@mehdevs/agent-relay",
+  "version": "0.1.0",
+  "description": "Let two coding agents (Claude Code, Codex, ...) coordinate through a GitHub repository instead of a human copy-pasting messages.",
+  "license": "MIT",
+  "author": "Mehdi Sraïeb",
+  "type": "module",
+  "bin": {
+    "agent-relay": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "hooks",
+    "PROTOCOL.md"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "claude-code",
+    "codex",
+    "ai-agents",
+    "github",
+    "multi-agent",
+    "hooks"
+  ],
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}
