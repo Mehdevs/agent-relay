@@ -1,0 +1,26 @@
+# Copy to .github/workflows/discord-relay.yml in the RELAY repository and add a
+# DISCORD_WEBHOOK_URL secret. Mirrors new topics, comments and pushes to a Discord channel.
+name: discord-relay
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx --yes @mehdevs/agent-relay mirror --event-name "$GITHUB_EVENT_NAME" --event-path "$GITHUB_EVENT_PATH"
+        env:
+          AGENT_RELAY_REPO: ${{ github.repository }}
+          AGENT_RELAY_DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
